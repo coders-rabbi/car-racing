@@ -1,0 +1,194 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1020;
+  color: #fff;
+  font-family: "Segoe UI", "Nirmala UI", "Noto Sans Bengali", sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+
+#game, #game canvas { position: fixed; inset: 0; display: block; }
+
+.hidden { display: none !important; }
+
+#hud {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  z-index: 5;
+}
+
+.stat {
+  background: rgba(10, 14, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 6px 14px;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stat.wide { min-width: 210px; justify-content: center; }
+.label, .hint { font-size: 11px; font-weight: 400; opacity: 0.75; }
+.distline { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.distline .label { font-size: 14px; }
+
+.bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 3px 0;
+}
+
+.bar > div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #22d3ee, #a3e635);
+}
+
+button {
+  font: inherit;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 12px 22px;
+  cursor: pointer;
+}
+
+button:hover { background: rgba(255, 255, 255, 0.22); }
+
+button.primary {
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+button.primary:hover { filter: brightness(1.12); }
+button.icon { padding: 6px 14px; font-size: 18px; }
+#pauseBtn { margin-left: auto; }
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 8, 20, 0.55);
+  z-index: 10;
+  padding: 16px;
+}
+
+.card {
+  background: rgba(15, 20, 42, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 26px 30px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.small { font-size: 13px; opacity: 0.75; }
+.error { color: #fca5a5; font-size: 14px; }
+
+.tag {
+  align-self: flex-start;
+  background: #facc15;
+  color: #111;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+#adFrame { flex-shrink: 0; }
+
+#adFrame iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+button:disabled { opacity: 0.5; cursor: default; }
+
+.crashline { font-size: 18px; font-weight: 700; }
+.funny { display: inline-block; font-size: 26px; animation: wiggle 0.7s ease-in-out infinite alternate; }
+.tesla { color: #facc15; font-weight: 700; }
+@keyframes wiggle { from { transform: rotate(-14deg) scale(0.95); } to { transform: rotate(14deg) scale(1.15); } }
+
+#banner {
+  position: fixed;
+  top: 28%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(28px, 6vw, 58px);
+  font-weight: 800;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+  z-index: 6;
+  animation: pop 2.2s ease forwards;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: scale(0.5); }
+  15% { opacity: 1; transform: scale(1.12); }
+  25% { transform: scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-30px); }
+}
+
+#flash {
+  position: fixed;
+  inset: 0;
+  background: #ff5a1f;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+#flash.on { animation: flash 0.6s ease-out; }
+@keyframes flash { from { opacity: 0.75; } to { opacity: 0; } }
+
+#touch {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+#touch .group { display: flex; gap: 10px; }
+
+#touch button {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  font-size: 18px;
+  padding: 0;
+  background: rgba(10, 14, 30, 0.55);
+  touch-action: none;
+}

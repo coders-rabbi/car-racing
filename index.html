@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Bangladesh Highway - 3D Car Racing</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game"></div>
+
+  <div id="hud" class="hidden">
+    <div class="stat"><span class="label">লেভেল</span><span id="level">1</span></div>
+    <div class="stat wide">
+      <div class="distline"><span class="label">দূরত্ব</span><span><span id="distance">0.00</span> কিমি</span></div>
+      <div class="bar"><div id="progress"></div></div>
+      <span class="hint">পরের লেভেল: <span id="remaining">2.00</span> কিমি বাকি</span>
+    </div>
+    <div class="stat"><span class="label">স্পিড</span><span><span id="speed">0</span> km/h</span></div>
+    <div class="stat"><span class="label">এক্সট্রা লাইফ</span><span id="life">❤️</span></div>
+    <button id="pauseBtn" class="icon" title="Pause (P)">⏸</button>
+    <button id="muteBtn" class="icon" title="Sound (M)">🔊</button>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+  <div id="flash"></div>
+
+  <div id="touch" class="hidden">
+    <div class="group">
+      <button data-key="left">◀</button>
+      <button data-key="right">▶</button>
+    </div>
+    <div class="group">
+      <button data-key="down">ব্রেক</button>
+      <button data-key="up">বুস্ট</button>
+    </div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="card">
+      <h1>🏎️ Turbo Highway</h1>
+      <p>ট্রাফিক বাঁচিয়ে গাড়ি চালান। নতুন নতুন রাস্তা ঘুরে দেখুন, হঠাৎ লেন বদলানো গাড়ি থেকে সাবধান থাকুন, আর নিজের রেকর্ড ভাঙুন! 🏆</p>
+      <p class="small">← → বা A D : ডানে-বামে &nbsp;|&nbsp; ↑ : বুস্ট &nbsp;|&nbsp; ↓ : ব্রেক &nbsp;|&nbsp; P : পজ</p>
+      <p class="small">সেরা রেকর্ড: <b id="bestMenu">0.00</b> কিমি</p>
+      <button id="startBtn" class="primary">▶ খেলা শুরু</button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="card">
+      <h2>⏸ পজ</h2>
+      <button id="resumeBtn" class="primary">চালিয়ে যান</button>
+    </div>
+  </div>
+
+  <div id="revive" class="screen hidden">
+    <div class="card">
+      <h2>💥 ক্র্যাশ!</h2>
+      <p class="crashline">সড়ক পথে বিমানের ছুয়া <span class="funny">🤣✈️</span></p>
+      <p class="tesla">⚡ পাওয়ার অফ বাংলাদেশি টেসলা 🛺</p>
+      <p id="adError" class="error hidden"></p>
+      <button id="adBtn" class="primary">❤️ লাইফ 📺</button>
+      <button id="skipBtn">না, শেষ করুন</button>
+    </div>
+  </div>
+
+  <div id="ad" class="screen hidden">
+    <div class="card ad">
+      <span class="tag">বিজ্ঞাপন</span>
+      <div id="adFrame"></div>
+      <div class="bar"><div id="adProgress"></div></div>
+      <button id="adContinue" class="primary" disabled></button>
+      <button id="adClose">✕ বন্ধ করুন (লাইফ পাবেন না)</button>
+    </div>
+  </div>
+
+  <div id="over" class="screen hidden">
+    <div class="card">
+      <h2>🏁 গেম ওভার</h2>
+      <p>দূরত্ব: <b id="finalDistance">0.00</b> কিমি</p>
+      <p>লেভেল: <b id="finalLevel">1</b></p>
+      <p class="small">সেরা রেকর্ড: <b id="bestOver">0.00</b> কিমি</p>
+      <button id="againBtn" class="primary">🔄 আবার খেলুন (Play Again)</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="ads.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
