@@ -3,9 +3,10 @@ const ADS = {
   enabled: true,     // false করলে বিজ্ঞাপন বন্ধ
   every: 1,          // প্রতি কয়বার বাটন ক্লিকে একবার বিজ্ঞাপন (১ = প্রতিবার, ৩ = প্রতি তিনবারে একবার)
   countdown: 5,      // কত সেকেন্ড পরে "চালিয়ে যান" বাটন সক্রিয় হবে
-  height: 320,       // বিজ্ঞাপনের ফ্রেমের উচ্চতা (px)
-  src: "https://bicea.org/21/a9f8edcccd05e377d261fee79a2b7ea8",
-  containerId: "container-a9f8edcccd05e377d261fee79a2b7ea8",
+  key: "06f5f68e7a57ff52413caf7c0bda5c8f",
+  width: 300,        // ব্যানারের প্রস্থ (px)
+  height: 250,       // ব্যানারের উচ্চতা (px)
+  src: "https://bicea.org/22/", // এর শেষে key যোগ হয়
 };
 
 const Ads = {
@@ -22,16 +23,18 @@ const Ads = {
   createFrame() {
     const frame = document.createElement('iframe');
     frame.title = 'বিজ্ঞাপন';
+    frame.width = ADS.width;
     frame.height = ADS.height;
-    frame.style.height = ADS.height + 'px';
+    frame.scrolling = 'no';
     frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms');
+    const options = JSON.stringify({ key: ADS.key, format: 'iframe', height: ADS.height, width: ADS.width, params: {} });
     frame.srcdoc =
       '<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_blank">' +
-      '<style>body{margin:0;font-family:sans-serif}' +
-      `#${ADS.containerId}:empty::after{content:"বিজ্ঞাপন লোড হচ্ছে...";display:block;padding:40px 12px;text-align:center;color:#666}` +
-      '</style></head><body>' +
-      `<div id="${ADS.containerId}"></div>` +
-      `<script async data-cfasync="false" src="${ADS.src}"><\/script>` +
+      '<style>body{margin:0;overflow:hidden;font-family:sans-serif}' +
+      '.wait{position:absolute;inset:0;z-index:-1;padding-top:40px;text-align:center;color:#666}</style></head><body>' +
+      '<div class="wait">বিজ্ঞাপন লোড হচ্ছে...</div>' +
+      `<script>atOptions = ${options};<\/script>` +
+      `<script data-cfasync="false" src="${ADS.src}${ADS.key}"><\/script>` +
       '</body></html>';
     return frame;
   },
